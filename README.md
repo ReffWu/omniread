@@ -1,36 +1,167 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OmniRead
 
-## Getting Started
+一个纯开源、可本地运行、面向所有内容类型的 AI 阅读工作台。
 
-First, run the development server:
+它不是“给 PDF 加一个聊天框”，而是把阅读这件事重新设计成一条完整工作流：
+
+- 导入任何内容
+- 自动拆成结构与关键点
+- 用上下文对话快速聚焦
+- 把片段沉淀成阅读卡片
+
+我们把它做成了一个更开放、更通用的版本：不只面向论文，而是面向 `PDF`、`网页文章`、`Markdown`、`TXT`、`DOCX`、`代码文件`、`JSON` 等各种内容。
+
+## 为什么做这个项目
+
+很多阅读工具的问题不是“不够聪明”，而是阅读体验仍然停留在线性浏览：
+
+- 只能从第一页往后翻
+- 上下文经常丢
+- 摘要和原文脱节
+- 问答不能沉淀成知识资产
+- 只能读论文，不能统一处理网页、文档、代码、研究草稿
+
+`OmniRead` 的目标是把阅读从“看完一份文件”，升级为“把一份内容真正理解并吸收”。
+
+## 当前能力
+
+### 1. 全内容导入
+
+- 上传 `PDF`
+- 上传 `DOCX`
+- 上传 `Markdown / TXT / HTML / JSON`
+- 上传常见代码文件
+- 输入网页链接提取正文
+- 直接粘贴任意文本生成阅读稿
+
+### 2. 非线性阅读
+
+- 自动生成内容结构
+- 自动抽取关键点
+- 自动拆成可提问的阅读片段
+- 支持从关键点和结构反向决定“先读哪里”
+
+### 3. 上下文对话
+
+- 默认带上当前文档上下文
+- 支持带上“选中片段”做局部深读
+- 无模型配置时，内置本地启发式助手
+- 有模型配置时，可接任何 OpenAI 兼容接口
+
+### 4. 阅读画布
+
+- 选中片段后可一键写入阅读卡片
+- 卡片本地保存
+- 刷新页面后自动恢复工作区
+
+## 支持的模型接口
+
+你可以不配任何模型，直接用本地启发式阅读助手。
+
+如果想接 AI，对话模块支持 OpenAI 兼容接口，例如：
+
+- Ollama 的 OpenAI 兼容层
+- LM Studio
+- vLLM
+- OpenRouter
+- SiliconFlow
+- 任何自建 `/chat/completions` 风格服务
+
+## 技术栈
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- `pdfjs-dist` 用于 PDF 文本提取
+- `mammoth` 用于 DOCX 提取
+- `jsdom` + `@mozilla/readability` 用于网页正文提取
+
+## 本地运行
+
+### 1. 安装依赖
+
+```bash
+npm install
+```
+
+### 2. 启动开发环境
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000)。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. 生产构建
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 使用方式
 
-To learn more about Next.js, take a look at the following resources:
+### 导入内容
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+你可以任选一种：
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 上传文件
+- 粘贴网页链接
+- 直接粘贴正文
 
-## Deploy on Vercel
+导入后，OmniRead 会自动生成：
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 概览
+- 关键点
+- 结构大纲
+- 阅读片段
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 做深度阅读
+
+推荐这样用：
+
+1. 先看“关键点导航”
+2. 再看“结构大纲”
+3. 选中几段最关键的片段
+4. 在右侧对话区继续提问
+5. 把有价值的部分写入“阅读画布”
+
+## 项目定位
+
+这个项目不是一个纯粹的“论文阅读器复刻品”。
+
+它更像是一个开源的 `Universal Reading OS`：
+
+- 能读论文
+- 也能读网页
+- 也能读代码
+- 也能读报告、纪要、草稿和长文
+
+如果你想在它基础上继续做：
+
+- 论文与代码联读
+- 多文档对照阅读
+- 引文网络
+- 知识图谱
+- 团队协作画布
+- 本地向量索引
+
+这个仓库已经是一个很好的起点。
+
+## 后续建议路线
+
+如果你要把 OmniRead 继续做强，我建议优先往这几个方向推进：
+
+1. 多文档阅读与对比
+2. 代码仓库联动
+3. 本地向量检索与跨文档记忆
+4. 可拖拽的卡片画布
+5. 引用、注释、知识链接系统
+6. 本地优先的索引与同步
+
+## 开源协议
+
+本项目使用 [MIT License](./LICENSE)。
+
+你可以自由使用、修改、二次开发和商业化，但请保留版权声明。
